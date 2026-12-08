@@ -367,6 +367,7 @@
     <section id="camera">
       <h2><span class="num">04</span>Camera &amp; scanning</h2>
       <p>The Scan tab uses your device's camera to read filament spool barcodes and printed labels, via Apple's on-device <code>VisionKit</code> text and barcode recognition. Frames are processed entirely on your device and are never recorded, uploaded, or sent anywhere — not to Bambuddy, not to a NozzleCast server (which doesn't exist), not to Apple beyond the standard on-device Vision framework.</p>
+      <p>If you print spool labels, NozzleCast asks for Bluetooth access and connects to your NIIMBOT label printer directly, only while a label prints. The label is drawn on your device from the spool's own fields and sent to the printer; no NIIMBOT account or service is involved, and nothing is sent to the developer. The remembered printer is stored only on your device.</p>
     </section>
 
     <section id="push">
