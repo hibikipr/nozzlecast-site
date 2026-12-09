@@ -4,9 +4,9 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>NozzleCast — Your Print Farm, In Your Pocket</title>
-<meta name="description" content="NozzleCast is a Bambuddy printer monitoring app for iOS and Android. See every printer's status live, and add filament to inventory in seconds by scanning the box or label — no cloud account, no NozzleCast backend, no analytics.">
+<meta name="description" content="NozzleCast is a Bambuddy and PrintBuddy printer monitoring app for iOS and Android. See every printer's status live, and add filament to inventory in seconds by scanning the box or label — no cloud account, no NozzleCast backend, no analytics.">
 <meta property="og:title" content="NozzleCast — Your print farm. In your pocket.">
-<meta property="og:description" content="Bambuddy printer monitoring for iOS and Android. Live fleet status, scan-to-add filament inventory, and optional Lock Screen Live Activities — talking straight to your own Bambuddy server.">
+<meta property="og:description" content="Bambuddy and PrintBuddy printer monitoring for iOS and Android. Live fleet status, scan-to-add filament inventory, and optional Lock Screen Live Activities — talking straight to your own Bambuddy server.">
 <meta property="og:image" content="https://nozzlecast.townsville.cc/assets/nozzlecast-icon.png">
 <link rel="icon" type="image/png" href="assets/nozzlecast-icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -217,6 +217,22 @@
   .showcase-item h3 { font-size: 15px; font-weight: 600; margin-top: 16px; }
   .showcase-item p { font-size: 13px; color: var(--text-muted); margin-top: 4px; }
 
+  /* ---- PrintBuddy ---- */
+  .pb { padding: 40px 24px 0; }
+  .pb-inner {
+    display: flex; flex-wrap: wrap; gap: 40px; align-items: center; justify-content: center;
+    background: var(--bg-secondary); border: 1px solid var(--border-color); border-radius: var(--radius-xl);
+    padding: 40px; box-shadow: var(--card-shadow);
+  }
+  .pb-inner img { flex: 0 1 260px; width: 260px; max-width: 100%; border-radius: 20px; border: 1px solid var(--border-color); }
+  .pb-copy { flex: 1 1 360px; max-width: 560px; }
+  .pb-copy h2 { font-size: clamp(26px, 3.2vw, 34px); letter-spacing: -.01em; margin: 14px 0 12px; }
+  .pb-copy p { font-size: 15px; line-height: 1.55; color: var(--text-secondary); }
+  .pb-copy ul { margin: 14px 0; padding-left: 20px; font-size: 14.5px; line-height: 1.55; color: var(--text-secondary); }
+  .pb-copy li { margin-bottom: 6px; }
+  .pb-copy strong { color: var(--text-primary); }
+  .pb-caveat { font-size: 13.5px !important; color: var(--text-muted) !important; }
+
   /* ---- Feature grid ---- */
   .features { padding: 96px 24px 40px; }
   .section-head { text-align: center; max-width: 560px; margin: 0 auto 56px; }
@@ -278,16 +294,16 @@
   <div class="hero-copy">
     <div class="brand-row">
       <img src="assets/nozzlecast-icon.png" alt="NozzleCast icon">
-      <span class="badge-pill">FOR BAMBUDDY</span>
+      <span class="badge-pill">FOR BAMBUDDY &amp; PRINTBUDDY</span>
     </div>
     <h1>Your print farm.<br>In your pocket.</h1>
-    <p class="sub">Bambuddy printer monitoring for iOS and Android. See every printer's status live, and add filament to inventory in seconds by scanning the box or label — talking straight to your own <strong>Bambuddy</strong> server. No cloud account, no NozzleCast backend, no analytics.</p>
+    <p class="sub">Bambuddy and PrintBuddy printer monitoring for iOS and Android. See every printer's status live, and add filament to inventory in seconds by scanning the box or label — talking straight to your own <strong>Bambuddy</strong> or <strong>PrintBuddy</strong> server. No cloud account, no NozzleCast backend, no analytics.</p>
     <div class="cta-row">
       <a href="https://apps.apple.com/us/app/nozzlecast/id6807135097?itscg=30200&amp;itsct=apps_box_link&amp;mttnsubad=6807135097" target="_blank" rel="noopener" class="app-store-badge">
         <img src="https://toolbox.marketingtools.apple.com/api/v2/badges/download-on-the-app-store/white/en-us" alt="Download on the App Store" style="height:48px;">
       </a>
       <a class="android-link" href="https://github.com/hibikipr/nozzlecast-android/releases" target="_blank" rel="noopener">Android beta (APK) on GitHub ↗</a>
-      <span class="note">Requires a Bambuddy server &amp; API key</span>
+      <span class="note">Requires a Bambuddy or PrintBuddy server &amp; API key</span>
     </div>
     <p class="try-line">No Bambuddy server handy? <a href="#demo">Try the live demo</a> — it runs right here, no setup.</p>
     <p class="links">
@@ -425,9 +441,37 @@
     <p>Filter by material or location, see remaining grams at a glance.</p>
   </div>
   <div class="showcase-item">
+    <img src="assets/spool-card.webp" alt="Read-only spool card opened by scanning a spool label">
+    <h3>Scan a label, get the spool</h3>
+    <p>A read-only card with stock, location and a suggested AMS slot.</p>
+  </div>
+  <div class="showcase-item">
+    <img src="assets/spool-label.webp" alt="Edit spool screen with a printable NIIMBOT label preview">
+    <h3>Print your own labels</h3>
+    <p>NIIMBOT D110_M over Bluetooth, with an optional QR code.</p>
+  </div>
+  <div class="showcase-item">
     <img src="assets/settings-screen.webp" alt="Settings screen with Bambuddy server connection">
     <h3>Connect your own server</h3>
     <p>Point it at your Bambuddy instance and API key — both stay in the Keychain.</p>
+  </div>
+</section>
+
+<section class="pb wrap" id="printbuddy" aria-labelledby="pb-heading">
+  <div class="pb-inner">
+    <img src="assets/printbuddy-printers.webp" alt="NozzleCast monitor listing Bambu, Klipper, Prusa and cartesian printers with demo data">
+    <div class="pb-copy">
+      <span class="badge-pill">NEW IN 1.7 &middot; BETA</span>
+      <h2 id="pb-heading">Works with PrintBuddy</h2>
+      <p><a href="https://github.com/vmhomelab/Printbuddy" target="_blank" rel="noopener">PrintBuddy</a> is a Bambuddy fork that also manages Klipper, Prusa and OctoPrint printers. Point NozzleCast at it the same way you would a Bambuddy server, and the app adapts.</p>
+      <ul>
+        <li>Non-Bambu printers show up in your fleet with original stand-in artwork (generic, enclosed or open frame), chosen from the printer's type and model.</li>
+        <li>Their cover is the slicer thumbnail saved with the print, never a camera frame.</li>
+        <li>Multi-tool machines list their tools in a Tools section.</li>
+        <li>Features PrintBuddy doesn't have, SpoolBuddy and Start now, are hidden instead of failing.</li>
+      </ul>
+      <p class="pb-caveat"><strong>Honest status:</strong> tested against a real PrintBuddy server with a Bambu printer. Klipper, Prusa and OctoPrint printers are untested on real hardware, and Live Activities and push for them are unconfirmed. The screenshot uses demo data. The <a href="https://github.com/hibikipr/nozzlecast-android/releases" target="_blank" rel="noopener">Android beta</a> works the same way.</p>
+    </div>
   </div>
 </section>
 
@@ -440,7 +484,7 @@
     <div class="feature-card">
       <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="var(--accent)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7" rx="1"></rect><rect x="14" y="3" width="7" height="7" rx="1"></rect><rect x="3" y="14" width="7" height="7" rx="1"></rect><rect x="14" y="14" width="7" height="7" rx="1"></rect></svg>
       <h3>Fleet monitoring</h3>
-      <p>Live status, progress, ETA, and camera preview for every printer on your Bambuddy server.</p>
+      <p>Live status, progress, ETA, and camera preview for every printer on your Bambuddy or PrintBuddy server, plus the print queue with Start now for preheating jobs.</p>
     </div>
     <div class="feature-card">
       <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="var(--accent)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 7V5a2 2 0 0 1 2-2h2"></path><path d="M17 3h2a2 2 0 0 1 2 2v2"></path><path d="M21 17v2a2 2 0 0 1-2 2h-2"></path><path d="M7 21H5a2 2 0 0 1-2-2v-2"></path><line x1="3" y1="12" x2="21" y2="12"></line></svg>
@@ -463,9 +507,9 @@
       <p>Send a label to a NIIMBOT D110_M over Bluetooth, with an optional QR code that opens the spool card. Without the QR code, the brand shows as a logo you import once. NozzleCast ships no brand logos.</p>
     </div>
     <div class="feature-card">
-      <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="var(--accent)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20h16"></path><path d="M6 20V6a2 2 0 0 1 2-2h8a2 2 0 0 1 2 2v14"></path><path d="M10 9h4"></path></svg>
-      <h3>PrintBuddy &amp; non-Bambu printers (beta)</h3>
-      <p>Works with PrintBuddy, a Bambuddy fork. Klipper, Prusa and OctoPrint printers get their own stand-in art, a slicer-thumbnail cover and a Tools section. Tested with a Bambu printer on PrintBuddy only; Klipper and Prusa are untested on real hardware, and SpoolBuddy and Start now are off there.</p>
+      <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="var(--accent)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"></circle><path d="M9 10v4M12 8v8M15 10v4"></path></svg>
+      <h3>Siri, Shortcuts &amp; on-device AI</h3>
+      <p>Ask Siri for print status, pause or resume with a confirmation, find a filament, or open a spool, and find them in Spotlight. When a filament label isn't in the databases, Apple Intelligence reads it on your device. Nothing goes to a cloud model.</p>
     </div>
     <div class="feature-card">
       <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="var(--accent)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 8a6 6 0 0 1 12 0c0 4 1.5 5.5 2 6.5H4c.5-1 2-2.5 2-6.5Z"></path><path d="M10.3 21a1.94 1.94 0 0 0 3.4 0"></path></svg>
@@ -480,13 +524,13 @@
   <div class="step-grid">
     <div>
       <div class="step-num">1</div>
-      <h3>Run Bambuddy</h3>
-      <p>Self-host Bambuddy on your own hardware — it's already your command center.</p>
+      <h3>Run Bambuddy or PrintBuddy</h3>
+      <p>Self-host Bambuddy (Bambu Lab printers) or its fork PrintBuddy (adds Klipper, Prusa and OctoPrint) on your own hardware.</p>
     </div>
     <div>
       <div class="step-num">2</div>
       <h3>Grab an API key</h3>
-      <p>Settings → API Keys in Bambuddy. Scope it to Read Status and Manage Inventory.</p>
+      <p>Settings → API Keys on your server. Scope it to Read Status and Manage Inventory.</p>
     </div>
     <div>
       <div class="step-num">3</div>
