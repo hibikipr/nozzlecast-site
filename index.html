@@ -4,9 +4,9 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>NozzleCast — Your Print Farm, In Your Pocket</title>
-<meta name="description" content="NozzleCast is a Bambuddy printer monitoring app for iOS and Android. See every printer's status live, and add filament to inventory in seconds by scanning the box or label — no cloud account, no NozzleCast backend, no analytics.">
+<meta name="description" content="NozzleCast is a Bambuddy and PrintBuddy printer monitoring app for iOS and Android. See every printer's status live, and add filament to inventory in seconds by scanning the box or label — no cloud account, no NozzleCast backend, no analytics.">
 <meta property="og:title" content="NozzleCast — Your print farm. In your pocket.">
-<meta property="og:description" content="Bambuddy printer monitoring for iOS and Android. Live fleet status, scan-to-add filament inventory, and optional Lock Screen Live Activities — talking straight to your own Bambuddy server.">
+<meta property="og:description" content="Bambuddy and PrintBuddy printer monitoring for iOS and Android. Live fleet status, scan-to-add filament inventory, and optional Lock Screen Live Activities — talking straight to your own Bambuddy server.">
 <meta property="og:image" content="https://nozzlecast.townsville.cc/assets/nozzlecast-icon.png">
 <link rel="icon" type="image/png" href="assets/nozzlecast-icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -167,6 +167,23 @@
   .ph-scan-note { font-size: 12px; color: var(--ph-2); text-align: center; margin: 12px 0; }
   .ph-shutter { display: block; margin: 0 auto; width: 62px; height: 62px; border-radius: 50%; border: 4px solid #fff; box-shadow: inset 0 0 0 3px #1a1a1a; background: #fff; transition: transform .12s; }
   .ph-shutter:active { transform: scale(.92); }
+  .ph-queue { margin-top: 12px; display: none; }
+  .ph-queue.is-on { display: block; }
+  .ph-qrow { display: flex; gap: 10px; align-items: center; justify-content: space-between; padding: 10px 12px; border-radius: 16px; background: var(--ph-card); border: 1px solid var(--ph-line); }
+  .ph-qrow b { display: block; font-size: 12.5px; }
+  .ph-qrow small { font-size: 11px; color: var(--ph-2); }
+  .ph-start { padding: 7px 12px; border-radius: 99px; background: var(--accent); font-weight: 600; font-size: 12px; flex: none; color: #fff; }
+  .ph-switch { cursor: pointer; }
+  .ph-sheet[aria-label="Spool card"] { background: #1c1c1e; padding-bottom: 88px; }
+  .ph-row em { font-style: normal; color: var(--accent); font-weight: 600; }
+  .ph-note { font-size: 11.5px; line-height: 1.45; color: var(--ph-2); margin: -4px 2px 12px; }
+  .ph-spool { cursor: pointer; }
+  .ph-label { margin: 10px 0 4px; padding: 8px 10px; border-radius: 8px; background: #fff; color: #111; display: none; text-align: left; }
+  .ph-label.is-on { display: block; }
+  .ph-label b { display: block; font-size: 12px; line-height: 1.35; }
+  .ph-two { display: flex; gap: 10px; margin-top: 10px; }
+  .ph-two > * { flex: 1; }
+  .ph-secondary { display: block; padding: 12px; border-radius: 99px; background: #2c2c2e; text-align: center; font-weight: 600; font-size: 14px; color: var(--accent); }
   .ph-sheet { position: absolute; left: 0; right: 0; bottom: 0; z-index: 4; padding: 16px 16px 92px; border-radius: 24px 24px 0 0;
     background: rgba(44,44,46,.97); box-shadow: 0 -10px 40px rgba(0,0,0,.5); transform: translateY(105%); visibility: hidden;
     transition: transform .32s cubic-bezier(.2,.8,.2,1), visibility 0s .32s; }
@@ -216,6 +233,22 @@
   .showcase-item img { width: 100%; border-radius: 20px; border: 1px solid var(--border-color); box-shadow: var(--card-shadow); }
   .showcase-item h3 { font-size: 15px; font-weight: 600; margin-top: 16px; }
   .showcase-item p { font-size: 13px; color: var(--text-muted); margin-top: 4px; }
+
+  /* ---- PrintBuddy ---- */
+  .pb { padding: 40px 24px 0; }
+  .pb-inner {
+    display: flex; flex-wrap: wrap; gap: 40px; align-items: center; justify-content: center;
+    background: var(--bg-secondary); border: 1px solid var(--border-color); border-radius: var(--radius-xl);
+    padding: 40px; box-shadow: var(--card-shadow);
+  }
+  .pb-inner img { flex: 0 1 260px; width: 260px; max-width: 100%; border-radius: 20px; border: 1px solid var(--border-color); }
+  .pb-copy { flex: 1 1 360px; max-width: 560px; }
+  .pb-copy h2 { font-size: clamp(26px, 3.2vw, 34px); letter-spacing: -.01em; margin: 14px 0 12px; }
+  .pb-copy p { font-size: 15px; line-height: 1.55; color: var(--text-secondary); }
+  .pb-copy ul { margin: 14px 0; padding-left: 20px; font-size: 14.5px; line-height: 1.55; color: var(--text-secondary); }
+  .pb-copy li { margin-bottom: 6px; }
+  .pb-copy strong { color: var(--text-primary); }
+  .pb-caveat { font-size: 13.5px !important; color: var(--text-muted) !important; }
 
   /* ---- Feature grid ---- */
   .features { padding: 96px 24px 40px; }
@@ -278,16 +311,16 @@
   <div class="hero-copy">
     <div class="brand-row">
       <img src="assets/nozzlecast-icon.png" alt="NozzleCast icon">
-      <span class="badge-pill">FOR BAMBUDDY</span>
+      <span class="badge-pill">FOR BAMBUDDY &amp; PRINTBUDDY</span>
     </div>
     <h1>Your print farm.<br>In your pocket.</h1>
-    <p class="sub">Bambuddy printer monitoring for iOS and Android. See every printer's status live, and add filament to inventory in seconds by scanning the box or label — talking straight to your own <strong>Bambuddy</strong> server. No cloud account, no NozzleCast backend, no analytics.</p>
+    <p class="sub">Bambuddy and PrintBuddy printer monitoring for iOS and Android. See every printer's status live, and add filament to inventory in seconds by scanning the box or label — talking straight to your own <strong>Bambuddy</strong> or <strong>PrintBuddy</strong> server. No cloud account, no NozzleCast backend, no analytics.</p>
     <div class="cta-row">
       <a href="https://apps.apple.com/us/app/nozzlecast/id6807135097?itscg=30200&amp;itsct=apps_box_link&amp;mttnsubad=6807135097" target="_blank" rel="noopener" class="app-store-badge">
         <img src="https://toolbox.marketingtools.apple.com/api/v2/badges/download-on-the-app-store/white/en-us" alt="Download on the App Store" style="height:48px;">
       </a>
       <a class="android-link" href="https://github.com/hibikipr/nozzlecast-android/releases" target="_blank" rel="noopener">Android beta (APK) on GitHub ↗</a>
-      <span class="note">Requires a Bambuddy server &amp; API key</span>
+      <span class="note">Requires a Bambuddy or PrintBuddy server &amp; API key</span>
     </div>
     <p class="try-line">No Bambuddy server handy? <a href="#demo">Try the live demo</a> — it runs right here, no setup.</p>
     <p class="links">
@@ -345,8 +378,12 @@
             <div class="ph-temp"><svg width="13" height="13" viewBox="0 0 24 24" fill="#4f7fe0"><path d="m12 2 10 5-10 5L2 7l10-5Zm-8.4 8.7L12 15l8.4-4.3L22 12l-10 5-10-5 1.6-1.3Zm0 5L12 20l8.4-4.3L22 17l-10 5-10-5 1.6-1.3Z"/></svg><b data-k="t-bed"></b><small>Bed</small></div>
             <div class="ph-temp"><svg width="13" height="13" viewBox="0 0 24 24" fill="#4f7fe0"><path d="M12 2 3 6.5v11L12 22l9-4.5v-11L12 2Z"/></svg><b data-k="t-ch"></b><small>Chamber</small></div>
           </div>
-          <p class="ph-eyebrow">AMS Filament</p>
+          <p class="ph-eyebrow" data-k="ams-title">AMS Filament</p>
           <div class="ph-ams" data-k="ams"></div>
+          <div class="ph-queue" data-k="queue">
+            <p class="ph-eyebrow">Print Queue</p>
+            <div class="ph-qrow"><span><b>Headphone_Stand.3mf</b><small>PLA · 142 g · Staged</small></span><button class="ph-start" type="button" data-act="startnow">Start now</button></div>
+          </div>
         </div>
 
         <div class="ph-screen" data-screen="inventory">
@@ -368,9 +405,9 @@
 
         <div class="ph-screen" data-screen="settings">
           <div class="ph-head"><div><h4>Settings</h4></div></div>
-          <p class="ph-eyebrow">Bambuddy server</p>
+          <p class="ph-eyebrow">Server</p>
           <div class="ph-group">
-            <div class="ph-row"><span>Server</span><span>bambuddy.local:8000</span></div>
+            <div class="ph-row ph-switch" role="button" tabindex="0" data-act="flavor" aria-label="Switch demo server between Bambuddy and PrintBuddy"><span>Server</span><span><em data-k="flavor-name">Bambuddy</em> ⇄</span></div>
             <div class="ph-row"><span>Status</span><span style="color:#22c55e">● Connected</span></div>
             <div class="ph-row"><span>API key</span><span>•••••••• · Keychain</span></div>
           </div>
@@ -380,6 +417,16 @@
             <div class="ph-row"><span>Analytics</span><span>None</span></div>
             <div class="ph-row"><span>Cloud</span><span>Your server only</span></div>
           </div>
+          <p class="ph-note" data-k="flavor-note">Tap the Server row to try this demo against a PrintBuddy server.</p>
+        </div>
+
+        <div class="ph-sheet" data-k="card" role="dialog" aria-label="Spool card">
+          <p class="ph-eyebrow">Spool card · read-only</p>
+          <div class="ph-found"><i data-k="c-sw"></i><span><b data-k="c-name"></b><small data-k="c-meta"></small></span></div>
+          <div class="ph-group"><div class="ph-row"><span>Stock</span><span data-k="c-stock"></span></div><div class="ph-row"><span>Location</span><span data-k="c-loc"></span></div><div class="ph-row" data-k="c-sugg-row"><span>Suggested slot</span><span data-k="c-sugg"></span></div></div>
+          <div class="ph-label" data-k="c-label"><b data-k="l-brand"></b><b data-k="l-mat"></b><b data-k="l-color"></b></div>
+          <p class="ph-note" data-k="c-label-note"></p>
+          <div class="ph-two"><button class="ph-secondary" type="button" data-act="printlabel">Print Label</button><button class="ph-primary" type="button" data-act="closecard">Done</button></div>
         </div>
 
         <div class="ph-sheet" data-k="sheet" role="dialog" aria-label="Scan result">
@@ -396,7 +443,7 @@
         </nav>
       </div>
     </div>
-    <p class="demo-hint"><i></i><b>LIVE DEMO</b> Tap a printer, flip the light, scan a spool.</p>
+    <p class="demo-hint"><i></i><b>LIVE DEMO</b> Tap a printer or a spool, scan a label, or switch to PrintBuddy in Settings.</p>
   </div>
 </section>
 
@@ -425,9 +472,37 @@
     <p>Filter by material or location, see remaining grams at a glance.</p>
   </div>
   <div class="showcase-item">
+    <img src="assets/spool-card.webp" alt="Read-only spool card opened by scanning a spool label">
+    <h3>Scan a label, get the spool</h3>
+    <p>A read-only card with stock, location and a suggested AMS slot.</p>
+  </div>
+  <div class="showcase-item">
+    <img src="assets/spool-label.webp" alt="Edit spool screen with a printable NIIMBOT label preview">
+    <h3>Print your own labels</h3>
+    <p>NIIMBOT D110_M over Bluetooth, with an optional QR code.</p>
+  </div>
+  <div class="showcase-item">
     <img src="assets/settings-screen.webp" alt="Settings screen with Bambuddy server connection">
     <h3>Connect your own server</h3>
     <p>Point it at your Bambuddy instance and API key — both stay in the Keychain.</p>
+  </div>
+</section>
+
+<section class="pb wrap" id="printbuddy" aria-labelledby="pb-heading">
+  <div class="pb-inner">
+    <img src="assets/printbuddy-printers.webp" alt="NozzleCast monitor listing Bambu, Klipper, Prusa and cartesian printers with demo data">
+    <div class="pb-copy">
+      <span class="badge-pill">NEW IN 1.7 &middot; BETA</span>
+      <h2 id="pb-heading">Works with PrintBuddy</h2>
+      <p><a href="https://github.com/vmhomelab/Printbuddy" target="_blank" rel="noopener">PrintBuddy</a> is a Bambuddy fork that also manages Klipper, Prusa and OctoPrint printers. Point NozzleCast at it the same way you would a Bambuddy server, and the app adapts.</p>
+      <ul>
+        <li>Non-Bambu printers show up in your fleet with original stand-in artwork (generic, enclosed or open frame), chosen from the printer's type and model.</li>
+        <li>Their cover is the slicer thumbnail saved with the print, never a camera frame.</li>
+        <li>Multi-tool machines list their tools in a Tools section.</li>
+        <li>Features PrintBuddy doesn't have, SpoolBuddy and Start now, are hidden instead of failing.</li>
+      </ul>
+      <p class="pb-caveat"><strong>Honest status:</strong> tested against a real PrintBuddy server with a Bambu printer. Klipper, Prusa and OctoPrint printers are untested on real hardware, and Live Activities and push for them are unconfirmed. The screenshot uses demo data. The <a href="https://github.com/hibikipr/nozzlecast-android/releases" target="_blank" rel="noopener">Android beta</a> works the same way.</p>
+    </div>
   </div>
 </section>
 
@@ -440,7 +515,7 @@
     <div class="feature-card">
       <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="var(--accent)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7" rx="1"></rect><rect x="14" y="3" width="7" height="7" rx="1"></rect><rect x="3" y="14" width="7" height="7" rx="1"></rect><rect x="14" y="14" width="7" height="7" rx="1"></rect></svg>
       <h3>Fleet monitoring</h3>
-      <p>Live status, progress, ETA, and camera preview for every printer on your Bambuddy server.</p>
+      <p>Live status, progress, ETA, and camera preview for every printer on your Bambuddy or PrintBuddy server, plus the print queue with Start now for preheating jobs.</p>
     </div>
     <div class="feature-card">
       <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="var(--accent)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 7V5a2 2 0 0 1 2-2h2"></path><path d="M17 3h2a2 2 0 0 1 2 2v2"></path><path d="M21 17v2a2 2 0 0 1-2 2h-2"></path><path d="M7 21H5a2 2 0 0 1-2-2v-2"></path><line x1="3" y1="12" x2="21" y2="12"></line></svg>
@@ -463,9 +538,9 @@
       <p>Send a label to a NIIMBOT D110_M over Bluetooth, with an optional QR code that opens the spool card. Without the QR code, the brand shows as a logo you import once. NozzleCast ships no brand logos.</p>
     </div>
     <div class="feature-card">
-      <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="var(--accent)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20h16"></path><path d="M6 20V6a2 2 0 0 1 2-2h8a2 2 0 0 1 2 2v14"></path><path d="M10 9h4"></path></svg>
-      <h3>PrintBuddy &amp; non-Bambu printers (beta)</h3>
-      <p>Works with PrintBuddy, a Bambuddy fork. Klipper, Prusa and OctoPrint printers get their own stand-in art, a slicer-thumbnail cover and a Tools section. Tested with a Bambu printer on PrintBuddy only; Klipper and Prusa are untested on real hardware, and SpoolBuddy and Start now are off there.</p>
+      <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="var(--accent)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"></circle><path d="M9 10v4M12 8v8M15 10v4"></path></svg>
+      <h3>Siri, Shortcuts &amp; on-device AI</h3>
+      <p>Ask Siri for print status, pause or resume with a confirmation, find a filament, or open a spool, and find them in Spotlight. When a filament label isn't in the databases, Apple Intelligence reads it on your device. Nothing goes to a cloud model.</p>
     </div>
     <div class="feature-card">
       <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="var(--accent)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 8a6 6 0 0 1 12 0c0 4 1.5 5.5 2 6.5H4c.5-1 2-2.5 2-6.5Z"></path><path d="M10.3 21a1.94 1.94 0 0 0 3.4 0"></path></svg>
@@ -480,13 +555,13 @@
   <div class="step-grid">
     <div>
       <div class="step-num">1</div>
-      <h3>Run Bambuddy</h3>
-      <p>Self-host Bambuddy on your own hardware — it's already your command center.</p>
+      <h3>Run Bambuddy or PrintBuddy</h3>
+      <p>Self-host Bambuddy (Bambu Lab printers) or its fork PrintBuddy (adds Klipper, Prusa and OctoPrint) on your own hardware.</p>
     </div>
     <div>
       <div class="step-num">2</div>
       <h3>Grab an API key</h3>
-      <p>Settings → API Keys in Bambuddy. Scope it to Read Status and Manage Inventory.</p>
+      <p>Settings → API Keys on your server. Scope it to Read Status and Manage Inventory.</p>
     </div>
     <div>
       <div class="step-num">3</div>
@@ -548,6 +623,10 @@
   const CUBE = '<svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2 3 6.5v11L12 22l9-4.5v-11L12 2Zm0 2.2 6.6 3.3L12 10.8 5.4 7.5 12 4.2ZM5 9.1l6 3v7.6l-6-3V9.1Zm8 10.6v-7.6l6-3v7.6l-6 3Z"/></svg>';
   const PAUSE = '<svg width="14" height="16" viewBox="0 0 14 16" fill="#fff"><rect width="4.5" height="16" rx="1.5"/><rect x="9.5" width="4.5" height="16" rx="1.5"/></svg>';
   const PLAY = '<svg width="14" height="16" viewBox="0 0 14 16" fill="#fff"><path d="M1 1.3v13.4a1 1 0 0 0 1.5.9l11-6.7a1 1 0 0 0 0-1.8l-11-6.7A1 1 0 0 0 1 1.3Z"/></svg>';
+  const ART = {
+    corexy: '<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="4" width="16" height="16" rx="1.5"/><path d="M4 9h16M12 9v4"/><rect x="9" y="16" width="6" height="2.5" rx=".6"/></svg>',
+    cartesian: '<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M6 20V5M18 20V5M6 7h12M12 7v5"/><path d="M5 20h14"/><rect x="8.5" y="16" width="7" height="2" rx=".5"/></svg>',
+  };
   const NEXT_JOBS = ['Benchy_Speedboat.3mf', 'Cable_Clips_x24.3mf', 'Gridfinity_Bin_2x3.3mf'];
 
   const printers = [
@@ -555,6 +634,10 @@
       noz: [245, 245], bed: [60, 60], ch: 42, ams: [['PLA', 'Sunset Orange', '#e8622c'], ['PLA', 'Onyx Black', '#161616'], ['PETG', 'Cobalt Blue', '#2a5fcc'], null] },
     { name: 'Garage A1', model: 'A1', file: '', total: 0, left: 0, status: 'idle', light: false,
       noz: [27, 0], bed: [24, 0], ch: null, ams: [['PLA', 'Amber Gold', '#d9a326'], null, null, null] },
+    { name: 'Bench Voron', model: 'Voron 2.4', provider: 'klipper', art: 'corexy', file: 'Cable_Clips.3mf', total: 90, left: 38, status: 'printing', light: false,
+      noz: [250, 250], bed: [100, 100], ch: null, ams: null, tools: [['T0', 'PLA Black', '#161616'], ['T1', 'PLA White', '#eeeeee']] },
+    { name: 'Hall MK4S', model: 'Prusa MK4S', provider: 'prusa', art: 'cartesian', file: 'Headphone_Stand.3mf', total: 240, left: 150, status: 'paused', light: false,
+      noz: [213, 215], bed: [60, 60], ch: null, ams: null, tools: null },
     { name: 'Office P1S', model: 'P1S', file: 'Vase_Mode_Twist.mf', total: 210, left: 145, status: 'paused', light: false,
       noz: [218, 220], bed: [55, 55], ch: 31, ams: [null, null, ['ABS', 'Pure White', '#eeeeee'], null] },
   ];
@@ -573,6 +656,9 @@
     { brand: 'Bambu Lab', line: 'PETG HF', mat: 'PETG', color: 'Lime Green', hex: '#8fd14f' },
     { brand: 'eSun', line: 'PLA+', mat: 'PLA', color: 'Fire Engine Red', hex: '#d32f2f' },
   ];
+  const isBambu = (p) => !p.provider;
+  let flavor = 'bambuddy';
+  const visible = () => printers.map((p, i) => i).filter((i) => flavor === 'printbuddy' || isBambu(printers[i]));
   let screen = 'monitor', open = 0, filter = 'All', labelIdx = 0, found = null, newSpool = -1, toastTimer, stopTimer;
 
   const pct = (p) => p.total ? Math.round((1 - p.left / p.total) * 100) : 0;
@@ -585,26 +671,34 @@
 
   // ---- Fleet ----
   const fleet = $('fleet');
-  printers.forEach((p, i) => {
-    const card = document.createElement('button');
-    card.type = 'button';
-    card.className = 'ph-card' + (i === 0 ? ' is-nudge' : '');
-    card.innerHTML = `<span class="ph-thumb">${CUBE}</span>
-      <span class="ph-cbody">
-        <span class="ph-ctop"><span class="ph-name">${p.name}</span><span class="ph-pill"><i></i><span></span></span></span>
-        <span class="ph-file"></span><span class="ph-bar"><span></span></span><span class="ph-meta"></span>
-        <span class="ph-dots">${p.ams.map((s) => `<i${s ? ` style="--d:${s[2]}"` : ''}></i>`).join('')}</span>
-      </span>
-      <svg class="ph-chev" width="8" height="13" viewBox="0 0 8 13" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="m1.5 1.5 5 5-5 5"/></svg>`;
-    card.addEventListener('click', () => openPrinter(i));
-    fleet.append(card);
-  });
+  function buildFleet() {
+    fleet.innerHTML = '';
+    visible().forEach((i, n) => {
+      const p = printers[i];
+      const card = document.createElement('button');
+      card.type = 'button';
+      card.className = 'ph-card' + (n === 0 ? ' is-nudge' : '');
+      card.dataset.i = i;
+      const dots = p.ams || p.tools || [];
+      card.innerHTML = `<span class="ph-thumb">${isBambu(p) ? CUBE : ART[p.art]}</span>
+        <span class="ph-cbody">
+          <span class="ph-ctop"><span class="ph-name">${p.name}</span><span class="ph-pill"><i></i><span></span></span></span>
+          <span class="ph-file"></span><span class="ph-bar"><span></span></span><span class="ph-meta"></span>
+          <span class="ph-dots">${dots.map((s) => `<i${s ? ` style="--d:${s[2]}"` : ''}></i>`).join('')}</span>
+        </span>
+        <svg class="ph-chev" width="8" height="13" viewBox="0 0 8 13" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="m1.5 1.5 5 5-5 5"/></svg>`;
+      card.addEventListener('click', () => openPrinter(i));
+      fleet.append(card);
+    });
+  }
+  buildFleet();
 
   function renderFleet() {
-    const printing = printers.filter((p) => p.status === 'printing').length;
-    $('fleet-sub').textContent = `${printing} printing · ${printers.length} printers`;
-    printers.forEach((p, i) => {
-      const card = fleet.children[i];
+    const vis = visible().map((i) => printers[i]);
+    const printing = vis.filter((p) => p.status === 'printing').length;
+    $('fleet-sub').textContent = `${printing} printing · ${vis.length} printers`;
+    [...fleet.children].forEach((card) => {
+      const p = printers[card.dataset.i];
       const [label, color] = STATUS[p.status];
       card.classList.toggle('is-idle', p.status === 'idle');
       card.querySelector('.ph-pill').style.setProperty('--c', color);
@@ -619,7 +713,7 @@
   // ---- Printer detail ----
   function openPrinter(i) {
     open = i;
-    fleet.children[0].classList.remove('is-nudge');
+    if (fleet.children[0]) fleet.children[0].classList.remove('is-nudge');
     show('detail');
     renderDetail();
   }
@@ -628,7 +722,7 @@
     const p = printers[open];
     const active = p.status === 'printing' || p.status === 'paused';
     $('d-name').textContent = p.name;
-    $('d-sub').textContent = `${p.model} · ${STATUS[p.status][0]}`;
+    $('d-sub').textContent = `${p.model}${p.provider ? ' · ' + ({ klipper: 'Klipper', prusa: 'PrusaLink' }[p.provider]) : ''} · ${STATUS[p.status][0]}`;
     $('d-file').textContent = p.file || 'No active print';
     $('d-pct').textContent = p.file ? pct(p) + '%' : '';
     $('d-bar').style.width = pct(p) + '%';
@@ -643,9 +737,13 @@
     $('t-noz').textContent = temp(p.noz);
     $('t-bed').textContent = temp(p.bed);
     $('t-ch').textContent = p.ch == null ? '—' : `${Math.round(p.ch)}°`;
-    $('ams').innerHTML = p.ams.map((s, n) => s
+    const slots = p.ams || p.tools;
+    $('ams-title').style.display = $('ams').style.display = slots ? '' : 'none';
+    $('ams-title').textContent = p.ams ? 'AMS Filament' : 'Tools';
+    if (slots) $('ams').innerHTML = slots.map((s, n) => s
       ? `<div class="ph-slot"><span style="--s:${s[2]};--t:${ink(s[2])}">${s[0]}</span>${s[1]}</div>`
       : `<div class="ph-slot is-empty"><span>Empty</span>Slot ${n + 1}</div>`).join('');
+    $('queue').classList.toggle('is-on', p.status === 'idle' && isBambu(p) && flavor === 'bambuddy');
   }
 
   phone.querySelector('[data-act="pause"]').addEventListener('click', () => {
@@ -677,6 +775,54 @@
     $('d-stop-label').textContent = 'Stop';
   }
 
+  phone.querySelector('[data-act="startnow"]').addEventListener('click', () => {
+    const p = printers[open];
+    Object.assign(p, { status: 'printing', file: 'Headphone_Stand.3mf', total: 300, left: 300, noz: [p.noz[0], 215], bed: [p.bed[0], 60] });
+    toast('Print started', `${p.name} is preheating Headphone_Stand.3mf`, 'var(--ok)', open);
+    renderAll();
+  });
+
+  // ---- Server flavor (Bambuddy / PrintBuddy) ----
+  const flavorRow = phone.querySelector('[data-act="flavor"]');
+  function toggleFlavor() {
+    flavor = flavor === 'bambuddy' ? 'printbuddy' : 'bambuddy';
+    const pb = flavor === 'printbuddy';
+    $('flavor-name').textContent = pb ? 'PrintBuddy' : 'Bambuddy';
+    $('flavor-note').textContent = pb
+      ? 'PrintBuddy: Klipper and Prusa printers join the Monitor tab. SpoolBuddy and Start now are hidden. Demo data; untested on real Klipper/Prusa hardware.'
+      : 'Tap the Server row to try this demo against a PrintBuddy server.';
+    buildFleet();
+    renderAll();
+  }
+  flavorRow.addEventListener('click', toggleFlavor);
+  flavorRow.addEventListener('keydown', (e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); toggleFlavor(); } });
+
+  // ---- Spool card ----
+  const cardEl = $('card');
+  let cardSpool = null;
+  function openCard(i) {
+    const sp = spools[i];
+    cardSpool = sp;
+    $('c-sw').style.setProperty('--s', sp[3]);
+    $('c-name').textContent = `${sp[0]} · ${sp[1]}`;
+    $('c-meta').textContent = `${sp[2]} · Spool #${i + 59}`;
+    $('c-stock').textContent = `${sp[4] * 10} g left of 1,000 g`;
+    $('c-loc').textContent = sp[5];
+    $('c-sugg-row').style.display = sp[5] === 'In storage' && sp[0] === 'PLA' ? '' : 'none';
+    $('c-sugg').textContent = 'Garage A1 · Slot 2';
+    $('c-label').classList.remove('is-on');
+    $('c-label-note').textContent = '';
+    cardEl.classList.add('is-on');
+  }
+  phone.querySelector('[data-act="closecard"]').addEventListener('click', () => cardEl.classList.remove('is-on'));
+  phone.querySelector('[data-act="printlabel"]').addEventListener('click', () => {
+    $('l-brand').textContent = cardSpool[2];
+    $('l-mat').textContent = cardSpool[0];
+    $('l-color').textContent = cardSpool[1];
+    $('c-label').classList.add('is-on');
+    $('c-label-note').textContent = 'Label preview. The app prints it over Bluetooth to a NIIMBOT D110_M; the demo only draws it.';
+  });
+
   // ---- Inventory ----
   const CHIPS = ['All', 'In AMS', 'PLA', 'PETG'];
   $('chips').innerHTML = CHIPS.map((c) => `<button class="ph-chip" type="button" aria-pressed="${c === filter}">${c}</button>`).join('');
@@ -688,12 +834,17 @@
     renderInventory();
   });
 
+  $('grid').addEventListener('click', (e) => {
+    const el = e.target.closest('.ph-spool');
+    if (el) openCard(Number(el.dataset.i));
+  });
+
   function renderInventory() {
     const grams = spools.reduce((sum, s) => sum + s[4] * 10, 0);
     $('inv-sub').textContent = `${spools.length} spools · ${grams.toLocaleString('en-US')} g on hand`;
     $('grid').innerHTML = spools.map((s, i) => [s, i]).filter(([s]) =>
       filter === 'All' || (filter === 'In AMS' ? s[5].includes('AMS') : s[0] === filter)
-    ).map(([s, i]) => `<div class="ph-spool${i === newSpool ? ' is-new' : ''}">
+    ).map(([s, i]) => `<div class="ph-spool${i === newSpool ? ' is-new' : ''}" data-i="${i}" role="button" tabindex="0">
         <div class="ph-sw" style="--s:${s[3]};--t:${ink(s[3])}">${s[0]}</div>
         <b>${s[1]}</b><small>${s[2]}</small>
         <div class="ph-bar" style="--s:${s[3]}"><span style="width:${s[4]}%"></span></div>
@@ -747,6 +898,7 @@
   function show(name) {
     if (screen === 'scan' && name !== 'scan' && found) resetScan();
     if (name !== 'detail') disarm();
+    cardEl.classList.remove('is-on');
     screen = name;
     phone.querySelectorAll('.ph-screen').forEach((s) => s.classList.toggle('is-on', s.dataset.screen === name));
     const tab = name === 'detail' ? 'monitor' : name;
@@ -788,7 +940,7 @@
       if (p.left === 0) {
         p.status = 'finished';
         p.noz[1] = 0; p.bed[1] = 0;
-        toast(`${p.name} finished`, `${p.file} is done — plate ready to clear`, 'var(--ok)', i);
+        if (visible().includes(i)) toast(`${p.name} finished`, `${p.file} is done — plate ready to clear`, 'var(--ok)', i);
         setTimeout(() => {
           Object.assign(p, { status: 'printing', file: NEXT_JOBS[i % NEXT_JOBS.length], total: 46, left: 46, noz: [p.noz[0], 220], bed: [p.bed[0], 55] });
           NEXT_JOBS.push(NEXT_JOBS.shift());
@@ -807,7 +959,7 @@
     if (started) return;
     started = true;
     setInterval(tick, 1000);
-    setTimeout(() => toast('Office P1S paused', 'HMS: filament runout on AMS slot 3', 'var(--warn)', 2), 4000);
+    setTimeout(() => toast('Office P1S paused', 'HMS: filament runout on AMS slot 3', 'var(--warn)', printers.findIndex((x) => x.name === 'Office P1S')), 4000);
   };
   // Start the clock once the phone is on screen so the scripted alert isn't missed.
   if ('IntersectionObserver' in window) {
