@@ -1,0 +1,27 @@
+name: Website problem
+description: Something on the NozzleCast site is broken, wrong, or hard to read
+labels: ["bug"]
+body:
+  - type: input
+    id: page
+    attributes:
+      label: Page
+      placeholder: "Home page, privacy policy, ..."
+    validations:
+      required: true
+  - type: textarea
+    id: what-happened
+    attributes:
+      label: What's wrong?
+      description: What did you see, and what should it say or do instead?
+    validations:
+      required: true
+  - type: input
+    id: browser
+    attributes:
+      label: Browser, OS, and screen size
+      placeholder: "Safari 26 on iPhone 17, or Firefox on Linux, 1440px wide"
+  - type: textarea
+    id: extra
+    attributes:
+      label: Screenshots

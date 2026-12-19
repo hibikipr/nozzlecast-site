@@ -1,0 +1,16 @@
+name: Content update
+description: Suggest new or changed wording, features, or screenshots
+labels: ["enhancement"]
+body:
+  - type: input
+    id: page
+    attributes:
+      label: Page
+    validations:
+      required: true
+  - type: textarea
+    id: proposal
+    attributes:
+      label: What should change, and why?
+    validations:
+      required: true

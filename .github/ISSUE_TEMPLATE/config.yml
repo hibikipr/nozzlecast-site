@@ -1,0 +1,8 @@
+blank_issues_enabled: false
+contact_links:
+  - name: NozzleCast iOS app issues
+    url: https://github.com/hibikipr/NozzleCast/issues
+    about: Problems with the iOS app itself belong in its repo.
+  - name: NozzleCast Android app issues
+    url: https://github.com/hibikipr/nozzlecast-android/issues
+    about: Problems with the Android app itself belong in its repo.
